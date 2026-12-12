@@ -9,7 +9,9 @@ cd RevGen
 makepkg -si
 ```
 ## Usage
+```sh
 revgen --ip 10.0.0.1 --port 4444 --language python
+```
 
 ## License
             DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE
